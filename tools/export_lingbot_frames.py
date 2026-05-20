@@ -62,6 +62,7 @@ def build_demo_args(args: argparse.Namespace) -> argparse.Namespace:
         image_size=518,
         patch_size=14,
         mode="streaming",
+        enable_point=args.save_world_points,
         enable_3d_rope=True,
         max_frame_num=1024,
         num_scale_frames=8,
@@ -288,9 +289,8 @@ def write_outputs(
     export_world_points = args.save_world_points and world_points is not None
     export_world_points_conf = args.save_world_points and world_points_conf is not None
     world_points_missing_reason = (
-        "prediction dict does not contain key 'world_points'; current demo load_model "
-        "constructs GCTStream without passing enable_point=True, and GCTStream defaults "
-        "enable_point=False"
+        "prediction dict does not contain key 'world_points'; pass --save_world_points "
+        "to request the LingBot point head during export"
     )
     world_points_conf_missing_reason = (
         "prediction dict does not contain key 'world_points_conf'; it is only produced "

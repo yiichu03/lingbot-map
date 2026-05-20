@@ -139,6 +139,7 @@ def load_model(args, device):
     model = GCTStream(
         img_size=args.image_size,
         patch_size=args.patch_size,
+        enable_point=getattr(args, "enable_point", False),
         enable_3d_rope=args.enable_3d_rope,
         max_frame_num=args.max_frame_num,
         kv_cache_sliding_window=args.kv_cache_sliding_window,
